@@ -1,0 +1,14 @@
+langgraph==1.1.9
+langchain==1.2.15
+langchain-openai==1.1.7
+langchain-community==0.4.1
+langchain-text-splitters==1.1.0
+chromadb==1.5.9
+pypdf==6.6.0
+mcp[cli]==1.30.0
+langchain-mcp-adapters==0.3.0
+nest_asyncio==1.6.0
+a2a-sdk==1.1.2
+deepeval==4.2.2
+python-dateutil==2.9.0.post0
+oauthlib==3.3.1
