@@ -35,11 +35,37 @@ A **multi-agent AI system** that underwrites mortgage applications the way a sen
 - **Grounded reasoning:** every analysis cites retrieved underwriting policy (RAG)
 - **Human-in-the-loop** review for conditional approvals
 
+## 📁 Project structure
+```
+mortgage_underwriting/
+├── config.py        # runtime setup + API keys (config.json or env vars)
+├── state.py         # UnderwritingState schema shared by every node
+├── calculators.py   # DTI, LTV, reserves, housing ratio, credit policy, deposits, total debt
+├── pii.py           # PII masking + bias-signal checks
+├── policy_rag.py    # section-aware policy chunking, ChromaDB store, retrieval
+├── test_data.py     # loads the test applications
+├── mcp_tools.py     # serves calculators + policy retrieval over MCP, connects the client
+├── specialists.py   # credit, income, asset and collateral analyst agents
+├── critic.py        # policy pre-screen + LLM peer review
+├── critic_a2a.py    # critic exposed as an A2A service (Agent Card) + client node
+├── decision.py      # risk score, decision band, credit memo
+├── supervisor.py    # LLM planner/router with a capped rework loop
+├── human_review.py  # human-in-the-loop via LangGraph interrupt()
+├── graph.py         # graph assembly, checkpointing, review submission helpers
+└── evaluation.py    # test-case runner, decision report, DeepEval metrics
+examples/
+├── agent_walkthrough.py   # each tool and agent run step by step on one application
+└── run_underwriting.py    # full workflow on 3 applications + DeepEval scoring
+agentic-mortgage-underwriting.ipynb   # full notebook with outputs
+```
+
 ## 🚀 Running it
-1. Open `agentic-mortgage-underwriting.ipynb` in Google Colab or Jupyter.
-2. Install dependencies: `pip install -r requirements.txt`, then restart the runtime.
-3. Provide your credentials as Colab secrets (`API_KEY`, `OPENAI_API_BASE`) or adapt the config cell to read `config.json` (see `config.example.json`).
-4. Run the cells in order. The policy documents and test applicant data used in the course are **not included** in this repo.
+1. `pip install -r requirements.txt`
+2. Copy `config.example.json` to `config.json` and add your OpenAI key (or set `OPENAI_API_KEY`). **Never commit `config.json`.**
+3. Put `underwriting_policies.pdf` and `mortgage_test_cases.json` (not included) in the repo root.
+4. Run `python -m examples.run_underwriting`, or `python -m examples.agent_walkthrough` to step through each agent.
+
+Or open the notebook in Colab/Jupyter and run the cells in order. The modules hold the same code, organised by function.
 
 ## 📚 What I learned
 Splitting underwriting across narrow specialist agents made every analysis more focused, testable and repairable than a single do-everything agent. Putting a critic in the loop and a human at the decision point is what turns an LLM demo into a system you can audit.
