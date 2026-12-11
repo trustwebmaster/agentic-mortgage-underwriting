@@ -11,6 +11,8 @@ A **multi-agent AI system** that underwrites mortgage applications the way a sen
 
 ## 🧠 Architecture
 
+![Layered architecture: loan application, PII and bias guard, LLM, LangGraph supervisor with four specialist agents, MCP tool server and decision agent, with an A2A critic, policy RAG, DeepEval and human review beside them](docs/architecture.png)
+
 | Role | Job |
 |---|---|
 | **Supervisor (LLM planner)** | Builds an ordered plan, routes to each specialist, drives the rework loop (max 3 revisions) and releases the file to the Decision Agent |
